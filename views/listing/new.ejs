@@ -1,0 +1,51 @@
+    <% layout('layout/boilerplate.ejs') -%>
+
+    <form method="POST" action="/listing" class="needs-validation" novalidate enctype="multipart/form-data">
+         <div class="row">
+            <div class="col-8 offset-2">
+      <h3> Create a New Listing:    </h3> 
+       
+    
+         <div class="mb-3">
+        <label for="title">Title</label>
+        <input name="listing[title]" placeholder="Enter title"  class="form-control" required/><br>
+     <div class="invalid-feedback">Title is required.</div>   
+     </div>
+         <div class="mb-3">
+        <label for="description">Description</label>
+        <input name="listing[description]" placeholder="Enter description" class="form-control" required/><br>
+     <div class="invalid-feedback">Description is required.</div>      
+     </div>
+        <div class="mb-3">
+        <label for="image">Image Upload</label>
+         <input  type="file" name="listing[image][url]" class="form-control" /><br>
+        </div> 
+             <!-- <div class="mb-3">
+        <label for="filename">filename</label>
+        <input name="listing[image][filename]" placeholder="Image filename (optional)" class="form-control"/><br>
+        </div> -->
+        <div class="row">
+             <div class="mb-3 col-2">
+        <label for="price">Price</label>
+        <input name="listing[price]" required placeholder="Price" type="number"class="form-control" /><br>
+     <div class="invalid-feedback">Price is required.</div>    
+     </div>
+             <div class="mb-3 col-10">
+        <label for="country">Country</label>
+        <input name="listing[country]" required placeholder="Country" class="form-control"/><br>
+     <div class="invalid-feedback">Country is required.</div>    
+     </div>
+        </div>
+            <div class="mb-3">
+        <label for="location">Location</label>
+        <input name="listing[location]" required placeholder="Location" class="form-control"/><br>
+     <div class="invalid-feedback">Location is required.</div>      
+     </div>
+        <br>
+        <br>
+        <div class="mb-3">
+        <button type="submit" class="btn btn-dark">Add Record</button><br>
+        </div>
+        </div>
+        </div>
+    </form>

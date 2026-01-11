@@ -1,0 +1,98 @@
+
+<% layout('layout/boilerplate.ejs') -%>
+<style>
+.filters{
+  display: flex;
+  margin-top: 1rem;
+}
+.filter{
+  margin-right: 2rem;
+  opacity: 0.7;
+}
+.filter:hover{
+  opacity: 1;
+}
+.tax-switch{
+  display: none;
+}
+#tax-toogle{
+border: 1px solid black;
+border-radius: 1rem;
+padding:0.5rem 1rem;
+display: flex;
+align-items: center;
+margin-bottom: 0.5rem;
+}
+</style>
+<div class="filters">
+  <div class="filter">
+    <i class="fa-solid fa-fire"></i>
+    <p>Trending</p>
+  </div>
+  <div class="filter">
+   <i class="fa-solid fa-bed"></i>
+    <p>Room</p>
+  </div>
+  <div class="filter">
+   <i class="fa-solid fa-city"></i>
+    <p>Iconic cities</p>
+  </div>
+    <div class="filter">
+   <i class="fa-solid fa-mountain"></i>
+    <p>mountains</p>
+  </div>
+    <div class="filter">
+<i class="fa-brands fa-fort-awesome"></i>
+    <p>Castles</p>
+  </div>
+     <div class="filter">
+<i class="fa-solid fa-person-running"></i>
+    <p>Amazing pools</p>
+  </div>
+       <div class="filter">
+<i class="fa-solid fa-person-running"></i>
+    <p>Amazing pools</p>
+  </div>
+       <div class="filter">
+<i class="fa-solid fa-person-running"></i>
+    <p>Amazing pools</p>
+  </div>
+  <div id="tax-toogle">
+  <div class="form-check-reverse form-switch">
+  <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+  <label class="form-check-label" for="flexSwitchCheckDefault">Display total after tax</label>
+  </div>
+  </div>
+</div>
+
+
+    <%=success%>
+    <div class="row row-cols-md-3 ">
+     <% for(let listing of listings) { %>
+        <a href="/listing/<%=listing._id%>" class="listing-links">
+    <div class="card col card-listing" style="width:20rem;">
+  <img class="card-img-top" src="<%=listing.image.url%>" alt="Card image cap">
+  <div class="card-body">
+    <p class="card-text"><%= listing.title %></p>
+    <p><%= listing.price.toLocaleString("en-IN") %></p>
+    <i class="tax-switch">&nbsp; &nbsp; + 18% Gst</i>
+
+  </div>
+</div>
+</a>
+ <% } %>
+</div> 
+<script>
+  let toogleButton = document.getElementById('flexSwitchCheckDefault');
+  let taxInfo = document.getElementsByClassName('tax-switch');
+  toogleButton.addEventListener("click",()=>{
+
+    for(info of taxInfo){
+if(info.style.display !="inline"){
+  info.style.display ="inline";
+  }else{
+    info.style.display="none"
+  }
+    }
+  })
+</script>

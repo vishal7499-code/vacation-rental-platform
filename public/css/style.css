@@ -1,0 +1,33 @@
+body{
+    background-color: pink;
+    display: flex;
+    flex-direction: column;
+ min-height: 100vh;
+}
+.container{
+    flex: 1;
+}
+.footer{
+    text-align: center;
+    padding: 20px 0;
+    background-color: #f1eeee;
+    color: rgb(0, 0, 0);
+    
+}
+.fa_footer_social i{
+    font-size: 25px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+.card-listing{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.listing-links{
+    text-decoration: none;
+    color: black;
+}
+.listing-links:hover{
+    text-decoration: none;
+    color: black;
+}

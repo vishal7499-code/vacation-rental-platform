@@ -1,0 +1,71 @@
+    <% layout('layout/boilerplate.ejs') -%>
+    <%=success%>
+        <div class="row">
+        <div class="col-10 offset-2">
+            <h3>Details</h3>
+    <div class="card card" style="width: 18rem;">
+  <img class="card-img-top" src="<%=listings.image.url%>" alt="Card image cap">
+
+  <div class="card-body">
+    <%=listings.owner.username%><br>
+        <%= listings.title%><br>
+        <%= listings.description%><br>
+        <%= listings.price%><br>
+        <%= listings.country%><br>
+        <%= listings.location%><br>
+  </div>
+</div>
+</div>
+</div>
+<br>
+ <%if(currUser){%>
+    <a href="/listing/<%=listings._id%>/edit"  class="btn btn-danger mb-3">Edit this listing</a>
+        <form  method="POST" action="/listings/<%=listings._id%>?_method=DELETE" >
+            <button type="submit" class="btn btn-danger">Delete Listing</button>
+        </form>
+<%}%>
+<div class="col-8 offset-2">
+    <%if(currUser){%>
+<h4>Leave a Reviews</h4>
+<form action="/listing/<%=listings._id%>/reviews" method="POST" novalidate class="need-validation">
+
+     <label for="rating" class="form-label">Rating</label>
+    <fieldset class="starability-slot">
+  <input type="radio" id="no-rate" class="input-no-rate" name="review[Rating]" value="0" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="review[Rating]" value="1" />
+  <label for="first-rate1" title="review[Rating]">1 stars</label>
+  <input type="radio" id="first-rate2" name="review[Rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[Rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[Rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[Rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+    <label for="comment" class="form-label">Comment</label>
+<textarea name="review[Comment]" id="comment" cols="30" rows="10" class="form-control" required></textarea>
+  <div class="invalid-feedback">
+     type comment
+    </div>
+    <div>
+        <button class="btn btn-primary" type="submit">Submit Review</button>
+    </div>
+</form>
+<%}%>
+<div class="row">
+<% for(review of listings.reviews){%>
+<div class="card col-5 ms-5">
+    <div class="card-body">
+        <div class="card-title"><%=review.author.username%></div>
+        <div class="card-text"> 
+           <p><%=review.Comment%></p> 
+            <p class="starability-result" data-rating=<%=review.Rating%>>
+        </div>
+    </div>
+    <form method="POST" action="/listing/<%=listings._id%>/reviews/<%=review._id%>?_method=DELETE">
+<button class="btn btn-sm btn-dark">Delete</button>
+</form>
+</div>
+<%}%>
+</div>
