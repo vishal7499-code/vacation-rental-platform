@@ -15,7 +15,7 @@ module.exports.signup= async(req,res)=>{
     return res.redirect('/listing');
     })
    
-}
+       }
     catch(e){
         req.flash("error",e.message);
         res.redirect('/signup');

@@ -6,6 +6,8 @@ const wrapAsync=require('../Utils/wrapAsync');
 const Listing = require('../models/listing');
 const { listingSchema,reviewSchema } = require('../schema');
 const methodOverride = require('method-override');
+const {isLoggedIn,isOwner, isReviewAuthor}= require('../middleware.js');
+const controllers = require('../controllers/review.js');
 const validateReview = (req,res,next)=>{
     let {error}=reviewSchema.validate(req.body);
     if(error){
@@ -18,22 +20,7 @@ const validateReview = (req,res,next)=>{
     }
 }
 //add review
-router.post('/',validateReview,wrapAsync(async(req,res)=>{
-    
-    const listing=await Listing.findById(req.params.id);
-    const review=new Review(req.body.review);   
-    listing.reviews.push(review);
-    await review.save();
-    await listing.save();
-   
-  res.redirect(`/listing/${listing._id}`);
-}));
+router.post('/',isLoggedIn,validateReview,wrapAsync(controllers.create));
 // Delete Review
-router.delete('/:reviewId',wrapAsync(async(req,res)=>{
-let {id,reviewId}=req.params;
-await Listing.findByIdAndUpdate(id,{$pull:{reviews:reviewId}})
-await Review.findByIdAndDelete(reviewId);
-res.redirect(`/listing/${id}`);
-
-}))
+router.delete('/:reviewId',isLoggedIn,isReviewAuthor,wrapAsync(controllers.delete))
 module.exports=router;

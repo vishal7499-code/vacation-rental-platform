@@ -12,7 +12,7 @@ body{
     padding: 20px 0;
     background-color: #f1eeee;
     color: rgb(0, 0, 0);
-    
+ width: 100%;   
 }
 .fa_footer_social i{
     font-size: 25px;
@@ -30,4 +30,10 @@ body{
 .listing-links:hover{
     text-decoration: none;
     color: black;
+}
+.delBtn{
+    margin-left: 5rem !important;
+}
+.footer{
+
 }

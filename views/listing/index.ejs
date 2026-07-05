@@ -71,11 +71,13 @@ margin-bottom: 0.5rem;
      <% for(let listing of listings) { %>
         <a href="/listing/<%=listing._id%>" class="listing-links">
     <div class="card col card-listing" style="width:20rem;">
-  <img class="card-img-top" src="<%=listing.image.url%>" alt="Card image cap">
+  <img class="card-img-top" src="<%=listing.image.url%>"  style="height: 15rem;" alt="Card image cap">
   <div class="card-body">
     <p class="card-text"><%= listing.title %></p>
-    <p><%= listing.price.toLocaleString("en-IN") %></p>
-    <i class="tax-switch">&nbsp; &nbsp; + 18% Gst</i>
+    <p>  &#8377;<%= listing.price.toLocaleString("en-IN") %>
+      <i class="tax-switch">&nbsp; &nbsp; + 18% Gst</i>
+    </p>
+  
 
   </div>
 </div>

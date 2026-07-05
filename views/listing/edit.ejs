@@ -13,16 +13,14 @@
         <input name="listing[description]" value="<%=listings.description%>" class="form-control" required/><br>
      <div class="invalid-feedback">Description is required.</div>      
      </div>
-     <img src="<%=originalImage%>" alt="sorry">
+     <div class="mb-3">
+        <img src="<%=orginialImg%>" alt="sorry">     
+     </div>
         <div class="mb-3">
         <label for="image">New Image Upload</label>
-         <input name="listing[image][url]"  type="file" class="form-control"  /><br>
+         <input name="listing[image]"  type="file" class="form-control"  /><br>
      <div class="invalid-feedback">Image URL is required.</div>      
      </div> 
-             <!-- <div class="mb-3">
-        <label for="filename">filename</label>
-        <input name="listing[image][filename]" value="<%=listings.image.filename%>" placeholder="Image filename (optional)" class="form-control"/><br>
-        </div> -->
         <div class="row">
              <div class="mb-3 col-2">
         <label for="price">Price</label>
