@@ -12,7 +12,7 @@ const dbUrl = process.env.ATLAS_URL;
 async function main() {
     try {
         console.log("Connecting to MongoDB...");
-        await mongoose.connect('mongodb://127.0.0.1:27017/Airbnb');
+        await mongoose.connect(dbUrl);
         console.log("Connected to MongoDB successfully!");
         
         // ONLY run initDB AFTER the connection is fully successful
@@ -37,7 +37,7 @@ async function initDB() {
         // Fix the mapping logic: map directly over the array and assign to a new variable
         const processedData = initData.map((obj) => ({
             ...obj,
-            owner: '6a475af726d3a054c12dbdf3' // Assigns owner ID to every object
+            owner: '696226f3376035bfc2f71fc6' // Assigns owner ID to every object
         }));
 
         // Insert the processed data

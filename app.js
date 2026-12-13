@@ -4,7 +4,7 @@ if(process.env.NODE_ENV !="production"){
 }   
 const express = require('express');
 const app = express();
-const port = 8080;
+const port = process.env.PORT || 8080;
 const mongoose = require('mongoose');
 const path = require('path');
 const ejs_mate = require('ejs-mate');
@@ -30,7 +30,7 @@ const store = MongoStore.create({
     touchAfter:24*36000,
     
 })
-store.on("error",()=>{
+store.on("error",(err)=>{
     console.log("Error in mongo session store",err);
 })
 const sessionOptions ={
@@ -38,9 +38,8 @@ const sessionOptions ={
     secret:process.env.SECRET,
     resave:false,
     saveUninitialized:true,
-    cookie:{
-        expires:Date.now()+7*24*60*60*1000,
-        maxAge:7*24*60*60*100,
+       cookie:{
+        maxAge:7*24*60*60*1000,
         httpOnly:true
     }
 };
@@ -73,7 +72,7 @@ main().then(() => {
     console.error("Error connecting to MongoDB", err);
 });
 function main(){
-    return mongoose.connect('mongodb://127.0.0.1:27017/Airbnb'); 
+    return mongoose.connect(process.env.ATLAS_URL);
  
 }
 
