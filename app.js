@@ -27,7 +27,7 @@ const store = MongoStore.create({
     crypto:{
         secret:process.env.SECRET,
     },
-    touchAfter:24*36000,
+    touchAfter:24*3600,
     
 })
 store.on("error",(err)=>{
@@ -88,17 +88,16 @@ app.use('/listing/:id/reviews',reviewRouter)
 
 
 // Home Route
-app.get('/',wrapAsync(async (req, res) => {
-    let allListing = await Listing.find();
-    res.render('listing/index', { listings: allListing });
-}));
+app.get('/', (req, res) => res.redirect('/listing'));
+
+
 app.all('{/*splat}',(req,res,next)=>{
 next(new ExpressError("Page Not Found",404));
 });
-//Error Handling Middleware
- app.use((err,req,res,next)=>{
-res.render('listing/error',{error:err});
-    const { message="Something went wrong", status=500}=err;
-    res.status(status).send(message);
-});
 
+//Error Handling Middleware
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const status = err.statusCode || err.status || 500;
+    res.status(status).render('listing/error', { error: err });
+});
