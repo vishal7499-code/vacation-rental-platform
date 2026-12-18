@@ -9,6 +9,7 @@ const multer = require('multer');
 const { storage } = require('../cloudConfig');
 const upload = multer({ storage });
 const controllers= require('../controllers/Listing.js');
+const { isLoggedIn, isOwner } = require('../middleware.js');
 
 
 // Listing Validation Middlewarxe 
@@ -28,21 +29,21 @@ router
 // INDEX ROUTE
 .get(wrapAsync(controllers.index))
 // CREATE ROUTE 
-.post(upload.single('listing[image]'), validateListing, wrapAsync(controllers.create));
+.post(isLoggedIn, upload.single('listing[image]'), validateListing, wrapAsync(controllers.create));
 
 // NEW ROUTE (Must stay above /:id)
-router.get('/new',controllers.new);
+router.get('/new', isLoggedIn, controllers.new);
 
 // EDIT ROUTE
-router.get('/:id/edit', wrapAsync(controllers.edit));
+router.get('/:id/edit', isLoggedIn, wrapAsync(isOwner), wrapAsync(controllers.edit));
 
 // SHOW ROUTE 
 router
 .route('/:id')
 .get( wrapAsync(controllers.show))
 // UPDATE ROUTE
-.put( upload.single('listing[image]'), validateListing, wrapAsync(controllers.update))
+.put(isLoggedIn, wrapAsync(isOwner), upload.single('listing[image]'), validateListing, wrapAsync(controllers.update))
 // DELETE ROUTE
-.delete(wrapAsync(controllers.delete));
+.delete(isLoggedIn, wrapAsync(isOwner), wrapAsync(controllers.delete));
 
 module.exports = router;
